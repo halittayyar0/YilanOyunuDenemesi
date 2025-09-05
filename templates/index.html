@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Image Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Professional Image Generator</h1>
+        <form id="upload-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">Choose a product image:</label>
+                <input type="file" id="file" name="file" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="style">Select a style:</label>
+                <select id="style" name="style">
+                    <option value="studio">Studio Lighting</option>
+                    <option value="outdoor">Outdoor - Golden Hour</option>
+                    <option value="minimalist">Minimalist</option>
+                    <option value="dramatic">Dramatic Lighting</option>
+                </select>
+            </div>
+            <button type="submit">Generate Image</button>
+        </form>
+        <div id="loading" class="hidden">Generating...</div>
+        <div id="result" class="hidden">
+            <h2>Results</h2>
+            <div class="image-container">
+                <div>
+                    <h3>Original Image</h3>
+                    <img id="original-image" src="" alt="Original Image">
+                </div>
+                <div>
+                    <h3>Generated Image</h3>
+                    <img id="generated-image" src="" alt="Generated Image">
+                </div>
+            </div>
+        </div>
+        <div id="error" class="hidden"></div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
